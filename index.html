@@ -12,24 +12,26 @@
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1411;--card:#19201c;--fg:#e8eee9;--mut:#98a49d;--line:#2a342e;--ac:#2f6b55;--soft:#202924;--bad:#f08d78}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
-main{max-width:860px;margin:auto;padding:16px 16px 96px}
+main{max-width:640px;margin:auto;padding:16px 16px 104px}
 h1{font-size:20px;margin:0}h2{font-size:15px;margin:0 0 12px}
 header,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-input,select,button{font:inherit;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:11px 14px;min-width:0}
+input,select,button{font:inherit;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:48px;min-width:0;width:100%}
+input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;text-align:left}
+input::-webkit-date-and-time-value{text-align:left}
 button{cursor:pointer;transition:transform .15s}button:active{transform:scale(.97)}
 button.p{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
 :focus-visible{outline:2px solid var(--out);outline-offset:2px}
-.card,form{background:var(--card);border-radius:24px;padding:18px;margin-top:12px}
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.bento>div{background:var(--card);border-radius:22px;padding:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.bento b{display:block;font-size:clamp(13px,3.6vw,19px)}
+.card,form{background:var(--card);border-radius:22px;padding:16px;margin:12px 0 0}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.bento>div{background:var(--card);border-radius:22px;padding:12px 10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bento b{display:block;margin-top:4px;font-size:clamp(12px,3.3vw,18px);white-space:nowrap}
 .bento span,.mut{color:var(--mut);font-size:12px}
-.bento .hero{grid-column:1/-1;background:var(--ac);color:#fff;padding:22px}
+.bento .hero{grid-column:1/-1;background:var(--ac);color:#fff;padding:20px}
 .hero span{color:var(--lime)}.bento .hero b{font-size:clamp(28px,8vw,40px)}
 nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:2px;padding:6px;border-radius:99px;background:#17211c;width:min(520px,calc(100% - 20px))}
 nav button{flex:1;border:0;background:none;color:#cfd8d2;border-radius:99px;padding:9px 2px;font-size:12px}
 nav button[aria-selected=true]{background:var(--lime);color:#17211c;font-weight:700}
-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 form .w{grid-column:1/-1}
 #n,#in,#sn{font-size:22px;font-weight:700}
 section{animation:masuk .4s ease}
@@ -49,9 +51,20 @@ table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
 th,td{border:1px solid var(--line);padding:7px 9px;text-align:left}
 th,tr.h td{background:var(--soft);font-weight:700}
 td.num{text-align:right;font-variant-numeric:tabular-nums}
-td button{padding:2px 8px;font-size:12px;color:var(--bad)}
+td button{height:30px;width:auto;padding:0 10px;font-size:12px;color:var(--bad)}
 [hidden]{display:none!important}
-#msg{min-height:20px;font-weight:700;margin:10px 4px 0}
+#msg{position:fixed;z-index:6;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;padding:12px 16px;border-radius:14px;background:var(--lime);color:#17211c;font-weight:700;text-align:center}
+#msg:empty{display:none}
+header{flex-wrap:nowrap}header input{width:172px;background:var(--card)}
+label.f{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;font-weight:600;color:var(--mut)}
+label.f>*{font-size:16px;font-weight:400}label.f>#n,label.f>#in,label.f>#sn{font-size:22px;font-weight:700}
+form h2,form p{margin:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.card .row{flex-wrap:nowrap;align-items:baseline;gap:12px}.row b{white-space:nowrap}
+.wide{margin-top:12px}.foot{text-align:center;margin:20px 0 0}.foot button{width:auto;background:none}
+#catat>.mut{margin:8px 4px 0}
+
+td:last-child:has(button){position:sticky;right:0;background:var(--card)}
 </style>
 </head>
 <body>
@@ -63,23 +76,23 @@ td button{padding:2px 8px;font-size:12px;color:var(--bad)}
 <button class="p w">Masuk</button><p class="w" id="err" role="alert"></p>
 </form>
 <div id="app" hidden>
-<header><h1>Keuangan Keluarga</h1><label>Bulan <input type="month" id="bln"></label></header>
+<header><h1>Keuangan<br>Keluarga</h1><input type="month" id="bln" aria-label="Bulan"></header>
 <div class="bento">
 <div class="hero"><span>Sisa uang bulan ini</span><b id="sisa">Rp 0</b><span id="ring"></span></div>
 <div><span>Pemasukan</span><b id="cm"></b></div><div><span>Pengeluaran</span><b id="ck"></b></div><div><span>Total tabungan</span><b id="cs"></b></div>
 </div>
-<nav id="nav"><button data-v="catat">Catat</button><button data-v="masuk">Pemasukan</button><button data-v="tabungan">Tabungan</button><button data-v="grafik">Grafik</button><button data-v="tabel">Tabel</button></nav>
-<p id="msg" role="status">Memuat data…</p>
+<nav id="nav"><button data-v="catat">Catat</button><button data-v="masuk">Masuk</button><button data-v="tabungan">Tabungan</button><button data-v="grafik">Grafik</button><button data-v="tabel">Tabel</button></nav>
+<p id="msg" role="status"></p>
 
 <section id="catat">
 <form id="fk">
-<input class="w" id="n" inputmode="numeric" placeholder="Nominal (Rp)" required aria-label="Nominal">
-<select id="t" aria-label="Jenis"><option value="keluar">Pengeluaran</option><option value="tabung">Menabung</option></select>
-<select id="kat" aria-label="Kategori"></select>
-<select id="met" aria-label="Metode bayar"><option>QRIS</option><option>Tunai</option><option>Transfer</option><option>Debit</option><option>Kartu Kredit</option><option>Paylater</option></select>
-<select class="w" id="dari" aria-label="Sumber dana"></select>
-<input type="date" id="tgl" required aria-label="Tanggal">
-<input class="w" id="ket" placeholder="Keterangan, misalnya makan siang" aria-label="Keterangan">
+<label class="f w">Nominal<input id="n" inputmode="numeric" placeholder="Nominal (Rp)" required aria-label="Nominal"></label>
+
+
+
+
+
+<label class="f">Jenis<select id="t" aria-label="Jenis"><option value="keluar">Pengeluaran</option><option value="tabung">Menabung</option></select></label><label class="f">Metode bayar<select id="met" aria-label="Metode bayar"><option>QRIS</option><option>Tunai</option><option>Transfer</option><option>Debit</option><option>Kartu Kredit</option><option>Paylater</option></select></label><label class="f w">Kategori<select id="kat" aria-label="Kategori"></select></label><label class="f w">Sumber dana<select id="dari" aria-label="Sumber dana"></select></label><label class="f w">Tanggal<input type="date" id="tgl" required aria-label="Tanggal"></label><label class="f w">Keterangan<input id="ket" placeholder="Keterangan, misalnya makan siang" aria-label="Keterangan"></label>
 <button class="p w">Simpan</button>
 </form>
 <p class="mut">Tanggal 25 ke atas masuk ke bulan berikutnya, mengikuti periode gajian.</p>
@@ -87,19 +100,19 @@ td button{padding:2px 8px;font-size:12px;color:var(--bad)}
 
 <section id="masuk" hidden>
 <form id="fm">
-<select id="src" aria-label="Sumber"><option>Gaji Suami</option><option>Gaji Istri</option><option>Lembur Suami</option><option>Lembur Istri</option><option>Uang Saku Kantor Suami</option><option>Uang Saku Kantor Istri</option><option>Reimburse</option><option>Lainnya</option></select>
-<input id="in" inputmode="numeric" placeholder="Nominal (Rp)" required aria-label="Nominal pemasukan">
-<input class="w" id="iket" placeholder="Catatan (boleh kosong)" aria-label="Catatan">
+<label class="f w">Sumber<select id="src" aria-label="Sumber"><option>Gaji Suami</option><option>Gaji Istri</option><option>Lembur Suami</option><option>Lembur Istri</option><option>Uang Saku Kantor Suami</option><option>Uang Saku Kantor Istri</option><option>Parkir Kantor</option><option>Maintenance Kendaraan</option><option>Reimburse</option><option>Lainnya</option></select></label>
+<label class="f w">Nominal<input id="in" inputmode="numeric" placeholder="Nominal (Rp)" required aria-label="Nominal pemasukan"></label>
+<label class="f w">Catatan<input id="iket" placeholder="Catatan (boleh kosong)" aria-label="Catatan"></label>
 <button class="p w">Tambah pemasukan</button>
 </form>
-<p><button id="copy">Salin gaji dari bulan lalu</button></p>
-<div class="scroll"><table id="tm"></table></div>
+<p class="wide"><button id="copy">Salin gaji dari bulan lalu</button></p>
+<div class="card"><div class="scroll"><table id="tm"></table></div></div>
 </section>
 
 <section id="tabungan" hidden>
 <div class="card"><h2>Saldo per tabungan</h2><div id="pot"></div></div>
 <form id="fs"><h2 class="w">Isi saldo awal</h2><p class="w mut">Untuk uang yang sudah ada sebelum dicatat di sini. Tidak mengurangi sisa bulan ini.</p>
-<select class="w" id="sk" aria-label="Tabungan"></select><input class="w" id="sn" inputmode="numeric" placeholder="Nominal (Rp)" required aria-label="Saldo awal"><button class="p w">Tambah saldo awal</button></form>
+<label class="f w">Tabungan<select id="sk" aria-label="Tabungan"></select></label><label class="f w">Nominal<input id="sn" inputmode="numeric" placeholder="Nominal (Rp)" required aria-label="Saldo awal"></label><button class="p w">Tambah saldo awal</button></form>
 </section>
 <section id="grafik" hidden>
 <div class="card"><h2>6 bulan terakhir</h2><p class="mut">Hijau = pemasukan, oranye = pengeluaran</p><div class="cols" id="g1"></div><p class="mut" id="g1t">Ketuk batang untuk melihat angkanya.</p></div>
@@ -107,17 +120,17 @@ td button{padding:2px 8px;font-size:12px;color:var(--bad)}
 </section>
 
 <section id="tabel" hidden>
-<div class="card"><div class="row"><button class="p" id="x1">Unduh bulan ini</button><button id="xa">Unduh semua bulan di tahun ini</button></div>
+<div class="card"><div class="duo"><button class="p" id="x1">Unduh bulan ini</button><button id="xa">Unduh setahun</button></div>
 <h2>Transaksi</h2><div class="scroll"><table id="tt"></table></div>
 <h2>Per kategori</h2><div class="scroll"><table id="tk"></table></div></div>
 </section>
-<p><button id="keluar">Keluar dari akun</button></p>
+<p class="foot"><button id="keluar">Keluar dari akun</button></p>
 </div>
 </main>
 <script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const KAT={keluar:['Makan & Minum','Belanja Sayur','Jajan','Belanja','Kebutuhan Bayi','Listrik','Wifi','Internet','IPL','Laundry','Tempat Tinggal','Tagihan','Transportasi','Parkir','Kesehatan','Pendidikan','Keluarga','Hiburan','Arisan','Dana Sosial','Sedekah','Cicilan Rumah','Cicilan','SPayLater','SPinjam','Lainnya'],tabung:['Dana Darurat','Tabungan Umum','Liburan','DP Rumah','Kendaraan','Pendidikan','Investasi','Lainnya']};
+const KAT={keluar:['Uang Saku Kantor Suami','Uang Saku Kantor Istri', 'Parkir Kantor','Maintenance Kendaraan','Makan & Minum','Belanja Sayur','Jajan','Belanja','Kebutuhan Bayi','Listrik','Wifi','Internet','IPL','Laundry','Tempat Tinggal','Tagihan','Transportasi','Parkir','Kesehatan','Pendidikan','Keluarga','Hiburan','Arisan','Dana Sosial','Sedekah','Cicilan Rumah','Cicilan','SPayLater','SPinjam','Lainnya'],tabung:['Dana Darurat','Tabungan Umum','Liburan','DP Rumah','Kendaraan','Pendidikan','Investasi','Lainnya']};
 const NAMA={masuk:'Pemasukan',keluar:'Pengeluaran',tabung:'Menabung',awal:'Saldo Awal'};
 const rp=v=>(v<0?'-':'')+'Rp '+Math.abs(v).toLocaleString('id-ID');
 const angka=s=>Number(String(s).replace(/\D/g,''));
@@ -135,7 +148,7 @@ const hitungSaldo=a=>{const o=Object.fromEntries(KAT.tabung.map(k=>[k,0]));a.for
 const muatSaldo=async()=>hitungSaldo(await semua(q=>q.or('t.in.(tabung,awal),dari.not.is.null')));
 const pasang=(id,html)=>{const e=$(id);if(e.dataset.h!==html){e.dataset.h=html;e.innerHTML=html}};
 const kas=a=>jumlah(a,'keluar')-jumlah(a.filter(x=>x.dari),'keluar');
-const info=m=>$('msg').textContent=m;
+let jeda;const info=m=>{clearTimeout(jeda);$('msg').textContent=m;if(m)jeda=setTimeout(()=>$('msg').textContent='',4000)};
 
 function isi(tbl,head,rows,hapus){
   tbl.textContent='';
@@ -212,7 +225,7 @@ $('x1').onclick=()=>unduh([$('bln').value],`keuangan-${$('bln').value}.xlsx`);
 $('xa').onclick=()=>{const y=$('bln').value.slice(0,4);unduh(Array.from({length:12},(_,i)=>y+'-'+pad(i+1)),`keuangan-${y}.xlsx`)};
 
 const opsi=()=>{$('kat').textContent='';KAT[$('t').value].forEach(v=>$('kat').add(new Option(v)))};
-$('t').onchange=()=>{opsi();$('dari').hidden=$('t').value!=='keluar'};opsi();isiDana();KAT.tabung.forEach(v=>$('sk').add(new Option(v)));
+$('t').onchange=()=>{opsi();$('dari').parentNode.hidden=$('t').value!=='keluar'};opsi();isiDana();KAT.tabung.forEach(v=>$('sk').add(new Option(v)));
 $('g1').onclick=e=>{const d=e.target.closest('[data-i]');if(d)$('g1t').textContent=d.dataset.i};
 function tab(v){['catat','masuk','tabungan','grafik','tabel'].forEach(i=>$(i).hidden=i!==v);[...$('nav').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
 $('nav').onclick=e=>e.target.dataset.v&&tab(e.target.dataset.v);tab('catat');
